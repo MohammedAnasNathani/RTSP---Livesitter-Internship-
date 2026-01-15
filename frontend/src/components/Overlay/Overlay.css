@@ -1,0 +1,106 @@
+/* Overlay Styles */
+.overlay-wrapper {
+    position: absolute;
+    transition: box-shadow 0.2s ease;
+    user-select: none;
+}
+
+.overlay-wrapper.selected {
+    z-index: 1000 !important;
+}
+
+.overlay-wrapper.selected .overlay-content {
+    box-shadow: 0 0 0 3px var(--primary), 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.overlay-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Hover effect */
+.overlay-wrapper:hover .overlay-content {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Type Badge */
+.overlay-type-badge {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 12px;
+    background: var(--primary);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    pointer-events: none;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+/* Custom Resize Handle */
+.custom-resize-handle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--primary), #4338ca);
+    border: 2px solid white;
+    border-radius: 50%;
+    z-index: 100;
+    cursor: se-resize;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.custom-resize-handle:hover {
+    transform: scale(1.3);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.5);
+}
+
+.custom-resize-handle-se {
+    bottom: -10px;
+    right: -10px;
+}
+
+/* React-Resizable overrides */
+.react-resizable {
+    position: relative;
+}
+
+.react-resizable-handle {
+    display: none;
+    /* Hide default handles, we use custom */
+}
+
+/* Text Overlay Specifics */
+.overlay-text {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Image Overlay */
+.overlay-image {
+    pointer-events: none;
+}
+
+/* Animations */
+.overlay-wrapper {
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
